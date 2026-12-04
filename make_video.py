@@ -289,7 +289,7 @@ for s in sents:
     for c in chunks2:
         dd = d * len(c) / cl
         ev.append(f"Dialogue: 0,{t(cur)},{t(cur+dd)},Sub,,0,0,0,,{c}"); cur += dd
-disc = "Affiliate promotion: links in the comments, we may earn a commission."
+disc = "Educational only, not medical advice. Ask a doctor or pharmacist."
 ass = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}

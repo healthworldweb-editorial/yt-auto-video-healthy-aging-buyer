@@ -1,6 +1,6 @@
 {
  "channel": "healthy-aging-buyer",
- "rules": "Beginner how-to video. Calm, plain, honest. No medical claims; for health topics advise asking a doctor or pharmacist. No invented stats, prices or brand claims. No Shorts. Affiliate link only if a real owned page fits; otherwise none.",
+ "rules": "Beginner how-to video. Calm, plain, honest. No medical claims; advise asking a doctor or pharmacist. No invented stats, prices or brand claims. No Shorts. Affiliate link only where a real NutriProfits offer page fits; otherwise none. Disclosure line in description.",
  "topics": [
   {
    "id": 1,
@@ -22,137 +22,152 @@
   },
   {
    "id": 4,
-   "title": "Good lighting for older eyes at home",
+   "title": "How to read a supplement label in 5 minutes",
    "status": "pending"
   },
   {
    "id": 5,
-   "title": "How to make stairs safer",
+   "title": "What 'proprietary blend' means on a label",
    "status": "pending"
   },
   {
    "id": 6,
-   "title": "Nightlights: where to place them",
+   "title": "Serving size traps on supplement bottles",
    "status": "pending"
   },
   {
    "id": 7,
-   "title": "How tall should a chair be for easy standing",
+   "title": "How to check if a supplement is third-party tested",
    "status": "pending"
   },
   {
    "id": 8,
-   "title": "How to choose a walking cane height",
+   "title": "What a Supplement Facts panel does not tell you",
    "status": "pending"
   },
   {
    "id": 9,
-   "title": "Shower chair basics: what to check",
+   "title": "How to spot exaggerated supplement claims",
    "status": "pending"
   },
   {
    "id": 10,
-   "title": "How to remove trip hazards in a room",
+   "title": "How to compare two supplements fairly",
    "status": "pending"
   },
   {
    "id": 11,
-   "title": "How to choose slippers with good grip",
+   "title": "What 'clinically studied' really means",
    "status": "pending"
   },
   {
    "id": 12,
-   "title": "Pill organizers: how to choose one",
+   "title": "Daily value percentages explained",
    "status": "pending"
   },
   {
    "id": 13,
-   "title": "How to make a kitchen easier to use for stiff hands",
+   "title": "Why some supplements list 'other ingredients'",
    "status": "pending"
   },
   {
    "id": 14,
-   "title": "Door handles that are easier on the hands",
+   "title": "How to read a refund and guarantee policy",
    "status": "pending"
   },
   {
    "id": 15,
-   "title": "How to set up a safe bedroom for an older adult",
+   "title": "How to check a supplement seller before you buy",
    "status": "pending"
   },
   {
    "id": 16,
-   "title": "How to choose a reacher grabber tool",
+   "title": "Questions to ask your pharmacist before a new supplement",
    "status": "pending"
   },
   {
    "id": 17,
-   "title": "How to read large-print labels and medication labels",
+   "title": "How supplements can interact with medicines",
    "status": "pending"
   },
   {
    "id": 18,
-   "title": "Smoke and CO alarm checks for older homes",
+   "title": "What 'natural' means on a supplement label",
    "status": "pending"
   },
   {
    "id": 19,
-   "title": "How to keep a phone close in case of a fall",
+   "title": "Capsule vs tablet vs powder: what to know",
    "status": "pending"
   },
   {
    "id": 20,
-   "title": "Raised toilet seat: when it helps and what to check",
+   "title": "How to tell if a review is honest",
    "status": "pending"
   },
   {
    "id": 21,
-   "title": "How to organize frequently used items at easy height",
+   "title": "How to check an ingredient on trusted databases",
    "status": "pending"
   },
   {
    "id": 22,
-   "title": "What to check before buying a mobility aid",
+   "title": "Why more is not always better with vitamins",
    "status": "pending"
   },
   {
    "id": 23,
-   "title": "How to choose a pill cutter",
+   "title": "How to store supplements properly",
    "status": "pending"
   },
   {
    "id": 24,
-   "title": "Magnifier lamps for reading: what to look for",
+   "title": "What expiry dates on supplements mean",
    "status": "pending"
   },
   {
    "id": 25,
-   "title": "Rugs: when to remove or secure them",
+   "title": "How to build a simple supplement budget",
    "status": "pending"
   },
   {
    "id": 26,
-   "title": "How to make a bathroom less slippery",
+   "title": "Which supplements need a doctor's input first",
    "status": "pending"
   },
   {
    "id": 27,
-   "title": "Easy-grip kitchen tools for stiff hands",
+   "title": "How to read a nutrition study headline",
    "status": "pending"
   },
   {
    "id": 28,
-   "title": "How often to check a home safety list",
+   "title": "What a fair price per serving looks like",
    "status": "pending"
   },
   {
    "id": 29,
-   "title": "How to choose a comfortable recliner (basics)",
+   "title": "How to track whether a supplement is doing anything",
    "status": "pending"
   },
   {
    "id": 30,
-   "title": "When to ask an occupational therapist for a home check",
+   "title": "Common label red flags beginners miss",
+   "status": "pending"
+  },
+  {
+   "id": 31,
+   "title": "Subscription traps when buying supplements online",
+   "status": "pending"
+  },
+  {
+   "id": 32,
+   "title": "How to keep a simple supplement log",
+   "status": "pending"
+  },
+  {
+   "id": 33,
+   "title": "Before you buy: a 10-point checklist",
    "status": "pending"
   }
  ]
