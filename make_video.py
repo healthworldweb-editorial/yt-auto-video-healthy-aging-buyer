@@ -248,7 +248,7 @@ def render_card(k, ti, li):
         f"drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf:textfile={OUT}/card{k}_l.txt:expansion=none:fontsize={lsz}:fontcolor=0xcfe6ff:x=(w-text_w)/2:y='360+max(0,(1.0-t)*100)':alpha='min(1,max(0,(t-0.6)*2.5))',format=yuv420p",
         "-t", str(CARD_SECS), fn], check=True, timeout=120)
     return fn
-for _try in range(3):
+for _try in range(3 if os.environ.get("USE_CARDS", "0") == "1" else 0):
     try:
         cj = text_gen(f"Narration script: {script_text}\nWrite 5 short on-screen step cards that restate ONLY points made in this script, in order. Each card: title (STRICT max 26 characters, plain words), line (STRICT max 64 characters, one plain sentence from the script's content). No medical claims, no numbers that are not in the script. "
                       'JSON: {"cards": [{"title": "", "line": ""}]}')
