@@ -243,20 +243,37 @@ def pick(q):
             sc = sum(1 for w in qw if w in tw)
             if sc >= min(2, len(qw)) and (best is None or sc > best[0]): best = (sc, hit, v["url"])
     return best
-extra = ["person using laptop at desk", "hands writing notes", "woman shopping grocery store", "home living room", "person using smartphone"]
+def motion(f, secs=6, start=0):
+    """mean abs frame diff (0-255) at 2 fps, 160x90 gray; ~0.3 = still image, 8+ = real movement"""
+    try:
+        raw = subprocess.run(["ffmpeg","-v","error","-ss",str(start),"-t",str(secs),"-i",f,"-vf","fps=2,scale=160:90,format=gray","-f","rawvideo","-"],
+                             capture_output=True, timeout=60).stdout
+    except Exception: return 0.0
+    n = 160*90; fr = [raw[i*n:(i+1)*n] for i in range(len(raw)//n)]
+    if len(fr) < 3: return 0.0
+    ds = [sum(abs(x-y) for x, y in zip(a, b))/n for a, b in zip(fr, fr[1:])]
+    return sum(ds)/len(ds)
+MIN_CLIP_MOTION = 2.5
+mot = {}
+extra = ["person using laptop at desk", "hands writing notes", "person walking street", "hands typing keyboard", "person using smartphone", "woman reading label", "person cooking kitchen", "hands holding bottle"]
 for q in list(meta["clip_queries"]) + extra:
-    if len(clips) >= 8: break
+    if len(clips) >= 10: break
     try:
         r = pick(q)
         if not r: log("no clean match", q); continue
         sc, hit, url = r
         fn = f"{CLIPS}/{hit['id']}.mp4"
         if not os.path.exists(fn): dl(url, fn)
-        seen.add(hit["id"]); clips.append(fn)
+        seen.add(hit["id"])
+        mv = motion(fn)
+        if mv < MIN_CLIP_MOTION: log("GATE motion: dropped static clip", hit["id"], q, "%.2f" % mv); continue
+        mot[fn] = mv; clips.append(fn)
     except Exception as e:
         log("pixabay miss", q, str(e)[:120])
 log("clips:", len(clips))
-if len(clips) < 3: raise SystemExit("GATE FAIL: fewer than 3 stock clips")
+if len(clips) < 5: raise SystemExit("GATE FAIL: fewer than 5 moving stock clips")
+clips.sort(key=lambda f: -mot.get(f, 0))  # strongest motion first: movement from second 0
+clips = clips[:1] + sorted(clips[1:], key=lambda f: random.random())
 
 # 4. build ffmpeg concat filter sized to voice duration
 def fdur(f):
@@ -265,7 +282,7 @@ def fdur(f):
 seq = []
 total = 0.0; i = 0
 while total < dur + 0.5:
-    f = clips[i % len(clips)]; d = min(fdur(f), 12.0)
+    f = clips[i % len(clips)]; d = min(fdur(f), 6.0)
     seq.append((f, d)); total += d; i += 1
     if i > 40: raise SystemExit("clip loop runaway")
 trim_last = total - (dur + 0.3)
@@ -310,6 +327,22 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """ + "\n".join(ev) + "\n"
 open(f"{OUT}/subs.ass", "w", encoding="utf-8").write(ass)
 
+
+def post_gate(mp4, dur):
+    errs = []
+    m0 = motion(mp4, 3, 0)
+    if m0 < 3.0: errs.append("opening static (motion %.2f in first 3s)" % m0)
+    t0 = 0
+    while t0 + 6 <= dur:
+        mw = motion(mp4, 6, t0)
+        if mw < 2.0: errs.append("static window at %ds (motion %.2f)" % (t0, mw))
+        t0 += 6
+    b = subprocess.run(["ffmpeg","-v","info","-i",mp4,"-vf","blackdetect=d=0.5:pix_th=0.12","-an","-f","null","-"], capture_output=True).stderr.decode()
+    if "black_start" in b: errs.append("black frames detected")
+    sl = subprocess.run(["ffmpeg","-v","info","-i",mp4,"-af","silencedetect=noise=-40dB:d=2.5","-vn","-f","null","-"], capture_output=True).stderr.decode()
+    if "silence_start" in sl: errs.append("silence over 2.5s inside audio")
+    return errs
+
 mp4 = f"{OUT}/video.mp4"
 fc += f";[base]ass={OUT}/subs.ass[vout]"
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + inputs + ["-i", wav,
@@ -319,6 +352,9 @@ subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + inputs + ["-i", wav,
 size = os.path.getsize(mp4)
 log("rendered", mp4, size, "bytes")
 if size < 300_000: raise SystemExit("GATE FAIL: render too small")
+_pg = post_gate(mp4, dur)
+log("post gate:", _pg or "pass")
+if _pg: raise SystemExit("GATE FAIL: " + "; ".join(_pg))
 
 # 5. metadata file
 desc = str(meta["description"]).rstrip()
