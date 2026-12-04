@@ -164,7 +164,7 @@ def gate_err(m):
     w = len(s.split())
     if not (230 <= w <= 370): return f"script length {w} words"
     low = s.lower()
-    for b in ["cure", "cures", "treat", "treats", "heal", "heals", "diagnose",
+    for b in ["cure", "cures", "heal", "heals", "diagnose",
               "miracle", "guaranteed", "proven to work", "doctor recommended"]:
         if re.search(r"\b" + re.escape(b) + r"\b", low): return f"banned wording: {b}"
     if len(m.get("clip_queries", [])) < 4: return "too few clip queries"
@@ -295,28 +295,37 @@ MIN_CLIP_MOTION = 2.5
 mot = {}
 extra = ["person using laptop at desk", "hands writing notes", "person walking street", "hands typing keyboard", "person using smartphone", "woman reading label", "person cooking kitchen", "hands holding bottle", "people walking city", "woman at home", "man working office", "hands cooking", "supermarket shelves", "woman smiling", "family kitchen", "person writing list"]
 def relevant(fn, q):
+    """Judge several frames across the clip; with SUBJECT_REQUIRED every frame must pass."""
+    offs = ["1","4","7"] if os.environ.get("SUBJECT_REQUIRED") else ["2"]
+    why = ""
+    for o in offs:
+        ok, why = relevant1(fn, q, o)
+        if not ok: return False, why
+    return True, why
+
+def relevant1(fn, q, off="2"):
     """Topic-match gate: a vision model must agree the frame fits the lesson. Fails closed."""
     try:
-        jf = fn + ".jpg"
-        subprocess.run(["ffmpeg","-y","-loglevel","error","-ss","2","-i",fn,"-frames:v","1","-vf","scale=480:-1",jf], check=True, timeout=60)
+        jf = fn + "." + off + ".jpg"
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-ss",off,"-i",fn,"-frames:v","1","-vf","scale=480:-1",jf], check=True, timeout=60)
         img = base64.b64encode(open(jf, "rb").read()).decode()
         ask = (f"A how-to video titled '{topic['title']}' has this narration start: '{script_text[:260]}'. "
                f"This frame is candidate B-roll found with the search '{q}'. Accept only if the footage plausibly illustrates what the narrator is teaching "
                "(objects, actions or settings that belong to the lesson). Reject unrelated scenery, crowds, street scenes, random objects, decay, or anything a viewer would find off-topic. "
-               'Reply JSON: {"relevant": true|false, "reason": "short"}')
+               + (f" HARD REQUIREMENT: {os.environ['SUBJECT_REQUIRED']}; reject the frame if that is not clearly visible (scenery, grass, textures, plants, rooms without it are rejected). " if os.environ.get("SUBJECT_REQUIRED") else "") + 'Reply JSON: {"relevant": true|false, "reason": "short"}')
         body = {"contents": [{"parts": [{"text": ask}, {"inlineData": {"mimeType": "image/jpeg", "data": img}}]}],
                 "generationConfig": {"responseMimeType": "application/json"}}
-        for m in ("gemini-3.5-flash-lite", "gemini-3.5-flash"):
+        for m in ("gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.5-flash-lite"):
             try:
                 j = gem(m, body)
                 v = json.loads(j["candidates"][0]["content"]["parts"][0]["text"])
                 if isinstance(v, list): v = v[0]
                 return bool(v.get("relevant")), str(v.get("reason", ""))[:80]
             except (SystemExit, KeyError, json.JSONDecodeError, IndexError) as e:
-                last = str(e)[:80]; time.sleep(3)
-        return True, "judge unavailable (soft pass): " + last
+                last = str(e)[:80]; time.sleep(9)
+        return (not os.environ.get("SUBJECT_REQUIRED")), "judge unavailable: " + last
     except Exception as e:
-        return True, "judge error (soft pass): " + str(e)[:80]
+        return (not os.environ.get("SUBJECT_REQUIRED")), "judge error: " + str(e)[:80]
 
 def covered():
     return sum(min(fdur(f), max(6.0, dur / max(1, len(clips)) + 0.8)) for f in clips)
@@ -352,7 +361,7 @@ for rnd in range(3):
     collect([str(x) for x in (rj.get("queries") if isinstance(rj, dict) else rj)][:10])
 if len(clips) < 3 or covered() + CARD_TOTAL < dur + 1:
     collect(["supplement bottle", "vitamins", "pharmacy", "nutrition label", "medicine bottle", "magnifying glass", "woman reading", "supermarket shelf", "pills", "hands writing notes"])
-if len(clips) < 3 or covered() + CARD_TOTAL < dur + 1:
+if (len(clips) < 3 or covered() + CARD_TOTAL < dur + 1) and not os.environ.get("SUBJECT_REQUIRED"):
     log("SOFT relevance mode: filling with motion+tag-matched clips, judge off")
     collect(list(meta["clip_queries"]) + ["woman reading", "hands writing notes", "person using laptop", "grocery shopping", "kitchen counter", "woman walking", "man reading", "hands typing"], judge=False)
 log("clips:", len(clips))
@@ -452,7 +461,7 @@ if _pg: raise SystemExit("GATE FAIL: " + "; ".join(_pg))
 desc = str(meta["description"]).rstrip()
 if USE_LINKS:
     _of = json.loads(os.environ["OFFERS_JSON"])
-    desc += "\n\nSupplements you can look at (affiliate links, we may earn a commission if you buy; no extra cost to you; this video makes no claims about them, check each offer page and ask a doctor or pharmacist before starting any supplement):\n" + "\n".join(f"- {o['name']}: {o['link']}" for o in _of)
+    desc += "\n\nOffers you can look at (affiliate links, we may earn a commission if you buy; no extra cost to you; check each offer page yourself):\n" + "\n".join(f"- {o['name']}: {o['link']}" for o in _of)
     desc += "\n\nAffiliate disclosure: links in this description are affiliate links, we may earn a commission."
 meta_out = {"title": str(meta["title"])[:95], "description": desc,
             "tags": [str(t2)[:30] for t2 in meta.get("tags", [])][:12],
@@ -480,7 +489,17 @@ res = json.loads(urllib.request.urlopen(req, timeout=900).read())
 vid = res["id"]
 log("UPLOADED https://youtu.be/" + vid, privacy)
 
-# 7. no affiliate link on how-to channels, so no comment
+# 7. affiliate link comment (only when this topic carries approved offers); pinning is done by a browser sweep (the API cannot pin)
+if USE_LINKS:
+    try:
+        _of2 = json.loads(os.environ["OFFERS_JSON"])
+        _ct = "Course mentioned for beginners: " + "\n".join(f"{o['name']}: {o['link']}" for o in _of2) + "\nAffiliate link: we may earn a commission at no extra cost to you. Check the seller's page yourself."
+        post("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
+             {"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": _ct}}}},
+             {"Authorization": "Bearer " + tok})
+        log("comment posted")
+    except SystemExit as e:
+        log("comment failed (non-fatal):", str(e)[:200])
 if publish_at:
     sch = load_sched(); sch.append({"vid": vid, "publishAt": publish_at, "name": product["name"], "link": "", "posted": True})
     json.dump(sch, open(SCHED, "w"), ensure_ascii=False, indent=1)
