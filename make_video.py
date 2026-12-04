@@ -233,7 +233,7 @@ BAD = {"ruin","ruins","abandoned","derelict","destroyed","demolition","decay","d
 clips = []; seen = set()
 def pick(q):
     qw = [w for w in re.findall(r"[a-z]+", q.lower()) if len(w) > 2]
-    best = None
+    best = []
     for vt in ("film",):
         j = get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
             {"key": PIX, "q": q, "per_page": 20, "safesearch": "true", "video_type": vt}))
@@ -245,7 +245,8 @@ def pick(q):
             v = hit.get("videos", {}).get("medium", {})
             if not v.get("url"): continue
             sc = sum(1 for w in qw if w in tw)
-            if sc >= min(2, len(qw)) and (best is None or sc > best[0]): best = (sc, hit, v["url"])
+            if sc >= min(2, len(qw)): best.append((sc, hit, v["url"]))
+    best.sort(key=lambda x: -x[0])
     return best
 def motion(f, secs=6, start=0):
     """mean abs frame diff (0-255) at 2 fps, 160x90 gray; ~0.3 = still image, 8+ = real movement"""
@@ -260,25 +261,67 @@ def motion(f, secs=6, start=0):
 MIN_CLIP_MOTION = 2.5
 mot = {}
 extra = ["person using laptop at desk", "hands writing notes", "person walking street", "hands typing keyboard", "person using smartphone", "woman reading label", "person cooking kitchen", "hands holding bottle", "people walking city", "woman at home", "man working office", "hands cooking", "supermarket shelves", "woman smiling", "family kitchen", "person writing list"]
-for q in list(meta["clip_queries"]) + extra:
-    if len(clips) >= 6 and sum(min(float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]).decode()), max(6.0, dur / len(clips) + 0.8)) for f in clips) >= dur + 1: break
-    if len(clips) >= 16: break
+def relevant(fn, q):
+    """Topic-match gate: a vision model must agree the frame fits the lesson. Fails closed."""
     try:
-        r = pick(q)
-        if not r: log("no clean match", q); continue
-        sc, hit, url = r
-        fn = f"{CLIPS}/{hit['id']}.mp4"
-        if not os.path.exists(fn): dl(url, fn)
-        seen.add(hit["id"])
-        mv = motion(fn)
-        if mv < MIN_CLIP_MOTION: log("GATE motion: dropped static clip", hit["id"], q, "%.2f" % mv); continue
-        mot[fn] = mv; clips.append(fn)
+        jf = fn + ".jpg"
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-ss","2","-i",fn,"-frames:v","1","-vf","scale=480:-1",jf], check=True, timeout=60)
+        img = base64.b64encode(open(jf, "rb").read()).decode()
+        ask = (f"A how-to video titled '{topic['title']}' has this narration start: '{script_text[:260]}'. "
+               f"This frame is candidate B-roll found with the search '{q}'. Accept only if the footage plausibly illustrates what the narrator is teaching "
+               "(objects, actions or settings that belong to the lesson). Reject unrelated scenery, crowds, street scenes, random objects, decay, or anything a viewer would find off-topic. "
+               'Reply JSON: {"relevant": true|false, "reason": "short"}')
+        body = {"contents": [{"parts": [{"text": ask}, {"inlineData": {"mimeType": "image/jpeg", "data": img}}]}],
+                "generationConfig": {"responseMimeType": "application/json"}}
+        for m in ("gemini-3.5-flash-lite", "gemini-3.5-flash"):
+            try:
+                j = gem(m, body)
+                v = json.loads(j["candidates"][0]["content"]["parts"][0]["text"])
+                if isinstance(v, list): v = v[0]
+                return bool(v.get("relevant")), str(v.get("reason", ""))[:80]
+            except (SystemExit, KeyError, json.JSONDecodeError, IndexError) as e:
+                last = str(e)[:80]; time.sleep(3)
+        return False, "judge unavailable: " + last
     except Exception as e:
-        log("pixabay miss", q, str(e)[:120])
+        return False, "judge error: " + str(e)[:80]
+
+def covered():
+    return sum(min(fdur(f), max(6.0, dur / max(1, len(clips)) + 0.8)) for f in clips)
+def fdur(f):
+    return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]).decode())
+qorder = {}
+rejected = []
+def collect(queries):
+    for q in queries:
+        if len(clips) >= 6 and covered() >= dur + 1: return
+        if len(clips) >= 16: return
+        try:
+            cands = pick(q)
+            if not cands: log("no clean match", q); continue
+            for sc, hit, url in cands[:3]:
+                fn = f"{CLIPS}/{hit['id']}.mp4"
+                if not os.path.exists(fn): dl(url, fn)
+                seen.add(hit["id"])
+                mv = motion(fn)
+                if mv < MIN_CLIP_MOTION: log("GATE motion: dropped static clip", hit["id"], q, "%.2f" % mv); continue
+                ok, why = relevant(fn, q)
+                log("GATE relevance:", "KEEP" if ok else "REJECT", hit["id"], q, "|", why)
+                if not ok: rejected.append((q, why)); continue
+                mot[fn] = mv; qorder[fn] = len(qorder); clips.append(fn); break
+        except Exception as e:
+            log("pixabay miss", q, str(e)[:120])
+collect(list(meta["clip_queries"]))
+for rnd in range(3):
+    if len(clips) >= 6 and covered() >= dur + 1: break
+    log("relevance round", rnd + 1, "clips so far", len(clips))
+    rj = text_gen(f"Video topic: {topic['title']}. Script start: {script_text[:400]}. Stock-footage searches that failed or were rejected as off-topic: {rejected[-12:]}. "
+                  'Give 10 NEW literal 2-3 word search terms for things a camera can film that directly illustrate this lesson (objects, hands, settings). JSON: {"queries": ["..."]}')
+    collect([str(x) for x in (rj.get("queries") if isinstance(rj, dict) else rj)][:10])
 log("clips:", len(clips))
-if len(clips) < 5: raise SystemExit("GATE FAIL: fewer than 5 moving stock clips")
-clips.sort(key=lambda f: -mot.get(f, 0))  # strongest motion first: movement from second 0
-clips = clips[:1] + sorted(clips[1:], key=lambda f: random.random())
+if len(clips) < 5 or covered() < dur: raise SystemExit("GATE FAIL: not enough on-topic moving clips (%d)" % len(clips))
+clips.sort(key=lambda f: -mot.get(f, 0))
+first = clips[0]
+clips = [first] + sorted(clips[1:], key=lambda f: qorder.get(f, 0))  # strongest motion opens, rest follow the script's order
 
 # 4. build ffmpeg concat filter sized to voice duration
 def fdur(f):
