@@ -292,6 +292,8 @@ for s in sents:
 USE_LINKS = bool(topic.get("links")) and os.path.exists("content/offers.json")
 disc = ("Affiliate links in the description, we may earn a commission. Not medical advice." if USE_LINKS
         else "Educational only, not medical advice. Ask a doctor or pharmacist.")
+ev.append(f"Dialogue: 1,{t(0)},{t(min(6,dur))},Disc,,0,0,0,,{disc}")
+ev.append(f"Dialogue: 1,{t(max(0,dur-6))},{t(dur)},Disc,,0,0,0,,{disc}")
 ass = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
