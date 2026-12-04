@@ -224,7 +224,7 @@ log("voice duration", round(dur, 1), "s")
 if dur < 70 or dur > 220: raise SystemExit(f"GATE FAIL: voice duration {dur:.0f}s outside 70-220s")
 
 # 3. stock clips from Pixabay (real footage only, tag-matched, no CGI)
-BAD = {"animation","3d","cgi","render","abstract","space","galaxy","sci-fi","futuristic","particles","loop",
+BAD = {"ruin","ruins","abandoned","derelict","destroyed","demolition","decay","damaged","dilapidated","war","horror","grunge","animation","3d","cgi","render","abstract","space","galaxy","sci-fi","futuristic","particles","loop",
        "background","neon","glitch","motion graphics","cartoon","fantasy","virtual","hologram","vj","planet","earth"}
 clips = []; seen = set()
 def pick(q):
