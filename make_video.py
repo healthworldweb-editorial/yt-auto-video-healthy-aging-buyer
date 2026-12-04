@@ -289,7 +289,7 @@ for s in sents:
     for c in chunks2:
         dd = d * len(c) / cl
         ev.append(f"Dialogue: 0,{t(cur)},{t(cur+dd)},Sub,,0,0,0,,{c}"); cur += dd
-USE_LINKS = bool(topic.get("links")) and os.path.exists("content/offers.json")
+USE_LINKS = bool(topic.get("links")) and bool(os.environ.get("OFFERS_JSON"))
 disc = ("Affiliate links in the description, we may earn a commission. Not medical advice." if USE_LINKS
         else "Educational only, not medical advice. Ask a doctor or pharmacist.")
 ev.append(f"Dialogue: 1,{t(0)},{t(min(6,dur))},Disc,,0,0,0,,{disc}")
@@ -323,7 +323,7 @@ if size < 300_000: raise SystemExit("GATE FAIL: render too small")
 # 5. metadata file
 desc = str(meta["description"]).rstrip()
 if USE_LINKS:
-    _of = json.load(open("content/offers.json"))
+    _of = json.loads(os.environ["OFFERS_JSON"])
     desc += "\n\nSupplements you can look at (affiliate links, we may earn a commission if you buy; no extra cost to you; this video makes no claims about them, check each offer page and ask a doctor or pharmacist before starting any supplement):\n" + "\n".join(f"- {o['name']}: {o['link']}" for o in _of)
     desc += "\n\nAffiliate disclosure: links in this description are affiliate links, we may earn a commission."
 meta_out = {"title": str(meta["title"])[:95], "description": desc,

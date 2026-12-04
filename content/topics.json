@@ -24,32 +24,32 @@
    "id": 4,
    "title": "How to read a supplement label in 5 minutes",
    "status": "used",
-   "links": true,
+   "links": false,
    "used_at": "2026-12-04T15:35:14Z"
   },
   {
    "id": 5,
    "title": "What 'proprietary blend' means on a label",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 6,
    "title": "Serving size traps on supplement bottles",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 7,
    "title": "How to check if a supplement is third-party tested",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 8,
    "title": "What a Supplement Facts panel does not tell you",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 9,
@@ -61,7 +61,7 @@
    "id": 10,
    "title": "How to compare two supplements fairly",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 11,
@@ -73,25 +73,25 @@
    "id": 12,
    "title": "Daily value percentages explained",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 13,
    "title": "Why some supplements list 'other ingredients'",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 14,
    "title": "How to read a refund and guarantee policy",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 15,
    "title": "How to check a supplement seller before you buy",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 16,
@@ -109,13 +109,13 @@
    "id": 18,
    "title": "What 'natural' means on a supplement label",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 19,
    "title": "Capsule vs tablet vs powder: what to know",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 20,
@@ -127,31 +127,31 @@
    "id": 21,
    "title": "How to check an ingredient on trusted databases",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 22,
    "title": "Why more is not always better with vitamins",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 23,
    "title": "How to store supplements properly",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 24,
    "title": "What expiry dates on supplements mean",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 25,
    "title": "How to build a simple supplement budget",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 26,
@@ -169,7 +169,7 @@
    "id": 28,
    "title": "What a fair price per serving looks like",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 29,
@@ -181,25 +181,25 @@
    "id": 30,
    "title": "Common label red flags beginners miss",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 31,
    "title": "Subscription traps when buying supplements online",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 32,
    "title": "How to keep a simple supplement log",
    "status": "pending",
-   "links": true
+   "links": false
   },
   {
    "id": 33,
    "title": "Before you buy: a 10-point checklist",
    "status": "pending",
-   "links": true
+   "links": false
   }
  ]
 }

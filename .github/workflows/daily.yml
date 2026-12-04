@@ -23,6 +23,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          OFFERS_JSON: ${{ secrets.OFFERS_JSON }}
           PRIVACY: ${{ vars.PRIVACY || 'private' }}
           SCHEDULE_AHEAD: ${{ vars.SCHEDULE_AHEAD || '0' }}
           SLOT_HOURS_UTC: ${{ vars.SLOT_HOURS_UTC || '8,14,20' }}
