@@ -30,8 +30,9 @@
   {
    "id": 5,
    "title": "What 'proprietary blend' means on a label",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-04T21:20:44Z"
   },
   {
    "id": 6,
