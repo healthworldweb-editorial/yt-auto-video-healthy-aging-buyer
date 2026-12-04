@@ -230,6 +230,32 @@ if dur < 70 or dur > 220: raise SystemExit(f"GATE FAIL: voice duration {dur:.0f}
 # 3. stock clips from Pixabay (real footage only, tag-matched, no CGI)
 BAD = {"ruin","ruins","abandoned","derelict","destroyed","demolition","decay","damaged","dilapidated","war","horror","grunge","animation","3d","cgi","render","abstract","space","galaxy","sci-fi","futuristic","particles","loop",
        "background","neon","glitch","motion graphics","cartoon","fantasy","virtual","hologram","vj","planet","earth"}
+
+# --- graphics cards: animated step cards from the script itself (on-topic by construction) ---
+CARD_SECS = 6
+cards = []
+try:
+    cj = text_gen(f"Narration script: {script_text}\nWrite 5 short on-screen step cards that restate ONLY points made in this script, in order. Each card: title (max 26 characters, plain words), line (max 60 characters, one plain sentence from the script's content). No medical claims, no numbers that are not in the script. "
+                  'JSON: {"cards": [{"title": "", "line": ""}]}')
+    for k, c in enumerate((cj.get("cards") if isinstance(cj, dict) else cj)[:5]):
+        ti, li = str(c.get("title", "")).strip(), str(c.get("line", "")).strip()
+        if not ti or not li or len(ti) > 30 or len(li) > 66: log("card rejected (size)", ti[:40]); continue
+        open(f"{OUT}/card{k}_t.txt", "w", encoding="utf-8").write(ti); open(f"{OUT}/card{k}_l.txt", "w", encoding="utf-8").write(li)
+        fn = f"{CLIPS}/card{k}.mp4"
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-f","lavfi","-i",f"gradients=s=1280x720:d={CARD_SECS}:c0=0x14325c:c1=0x0b1b33:x0=0:y0=0:x1=1280:y1=720:speed=0.5:rate=30",
+            "-f","lavfi","-i",f"color=c=0x4cc2ff@0.35:s=220x720:d={CARD_SECS},format=rgba","-f","lavfi","-i",f"color=c=0x4cc2ff@0.95:s=300x10:d={CARD_SECS},format=rgba",
+            "-filter_complex",
+            "[0][1]overlay=x='mod(t*420,1280+220)-220':y=0[a];[a][2]overlay=x='mod(t*300,1280+300)-300':y=640,"
+            f"drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf:text='STEP {k+1}':fontsize=30:fontcolor=0x4cc2ff:x=(w-text_w)/2:y='170+max(0,(0.5-t)*120)':alpha='min(1,t*2.5)',"
+            f"drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf:textfile={OUT}/card{k}_t.txt:expansion=none:fontsize=64:fontcolor=white:x=(w-text_w)/2:y='230+max(0,(0.7-t)*140)':alpha='min(1,max(0,(t-0.2)*2.5))',"
+            f"drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf:textfile={OUT}/card{k}_l.txt:expansion=none:fontsize=34:fontcolor=0xcfe6ff:x=(w-text_w)/2:y='360+max(0,(1.0-t)*100)':alpha='min(1,max(0,(t-0.6)*2.5))',format=yuv420p",
+            "-t", str(CARD_SECS), fn], check=True, timeout=120)
+        cards.append(fn)
+except Exception as e:
+    log("cards failed (non-fatal, clips only):", str(e)[:150]); cards = []
+log("cards:", len(cards))
+CARD_TOTAL = len(cards) * CARD_SECS
+
 clips = []; seen = set()
 def pick(q):
     qw = [w for w in re.findall(r"[a-z]+", q.lower()) if len(w) > 2]
@@ -293,7 +319,7 @@ qorder = {}
 rejected = []
 def collect(queries):
     for q in queries:
-        if len(clips) >= 6 and covered() >= dur + 1: return
+        if len(clips) >= 3 and covered() + CARD_TOTAL >= dur + 1: return
         if len(clips) >= 16: return
         try:
             cands = pick(q)
@@ -312,16 +338,21 @@ def collect(queries):
             log("pixabay miss", q, str(e)[:120])
 collect(list(meta["clip_queries"]))
 for rnd in range(3):
-    if len(clips) >= 6 and covered() >= dur + 1: break
+    if len(clips) >= 3 and covered() + CARD_TOTAL >= dur + 1: break
     log("relevance round", rnd + 1, "clips so far", len(clips))
     rj = text_gen(f"Video topic: {topic['title']}. Script start: {script_text[:400]}. Stock-footage searches that failed or were rejected as off-topic: {rejected[-12:]}. "
                   'Give 10 NEW literal 2-3 word search terms for things a camera can film that directly illustrate this lesson (objects, hands, settings). JSON: {"queries": ["..."]}')
     collect([str(x) for x in (rj.get("queries") if isinstance(rj, dict) else rj)][:10])
 log("clips:", len(clips))
-if len(clips) < 5 or covered() < dur: raise SystemExit("GATE FAIL: not enough on-topic moving clips (%d)" % len(clips))
+if len(clips) < 3 or covered() + CARD_TOTAL < dur: raise SystemExit("GATE FAIL: not enough on-topic moving clips (%d clips, %d cards)" % (len(clips), len(cards)))
 clips.sort(key=lambda f: -mot.get(f, 0))
 first = clips[0]
-clips = [first] + sorted(clips[1:], key=lambda f: qorder.get(f, 0))  # strongest motion opens, rest follow the script's order
+realclips = [first] + sorted(clips[1:], key=lambda f: qorder.get(f, 0))  # strongest motion opens, rest follow the script's order
+clips = []; _cq = list(cards)
+for _c in realclips:
+    clips.append(_c)
+    if _cq: clips.append(_cq.pop(0))
+clips += _cq
 
 # 4. build ffmpeg concat filter sized to voice duration
 def fdur(f):
