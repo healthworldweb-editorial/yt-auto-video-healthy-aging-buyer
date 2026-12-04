@@ -255,9 +255,10 @@ def motion(f, secs=6, start=0):
     return sum(ds)/len(ds)
 MIN_CLIP_MOTION = 2.5
 mot = {}
-extra = ["person using laptop at desk", "hands writing notes", "person walking street", "hands typing keyboard", "person using smartphone", "woman reading label", "person cooking kitchen", "hands holding bottle"]
+extra = ["person using laptop at desk", "hands writing notes", "person walking street", "hands typing keyboard", "person using smartphone", "woman reading label", "person cooking kitchen", "hands holding bottle", "people walking city", "woman at home", "man working office", "hands cooking", "supermarket shelves", "woman smiling", "family kitchen", "person writing list"]
 for q in list(meta["clip_queries"]) + extra:
-    if len(clips) >= 10: break
+    if len(clips) >= 6 and sum(min(float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]).decode()), max(6.0, dur / len(clips) + 0.8)) for f in clips) >= dur + 1: break
+    if len(clips) >= 16: break
     try:
         r = pick(q)
         if not r: log("no clean match", q); continue
