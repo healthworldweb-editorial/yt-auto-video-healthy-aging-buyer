@@ -282,7 +282,7 @@ def fdur(f):
 seq = []
 total = 0.0; i = 0
 while total < dur + 0.5:
-    f = clips[i % len(clips)]; d = min(fdur(f), 6.0)
+    f = clips[i % len(clips)]; d = min(fdur(f), max(6.0, dur / len(clips) + 0.8))
     seq.append((f, d)); total += d; i += 1
     if i > 40: raise SystemExit("clip loop runaway")
 trim_last = total - (dur + 0.3)
@@ -354,6 +354,7 @@ log("rendered", mp4, size, "bytes")
 if size < 300_000: raise SystemExit("GATE FAIL: render too small")
 _pg = post_gate(mp4, dur)
 log("post gate:", _pg or "pass")
+if len(set(f for f, _ in seq)) < len(seq): _pg.append("a clip repeats")
 if _pg: raise SystemExit("GATE FAIL: " + "; ".join(_pg))
 
 # 5. metadata file
