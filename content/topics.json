@@ -44,8 +44,9 @@
   {
    "id": 7,
    "title": "How to check if a supplement is third-party tested",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-05T15:11:59Z"
   },
   {
    "id": 8,
