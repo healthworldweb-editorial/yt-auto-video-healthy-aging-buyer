@@ -37,8 +37,9 @@
   {
    "id": 6,
    "title": "Serving size traps on supplement bottles",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-05T09:25:36Z"
   },
   {
    "id": 7,
@@ -199,6 +200,78 @@
   {
    "id": 33,
    "title": "Before you buy: a 10-point checklist",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 34,
+   "title": "How to safely dispose of expired supplements",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 35,
+   "title": "What USP or NSF verification seals mean",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 36,
+   "title": "How to test if a gummy supplement melted",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 37,
+   "title": "What heavy metal testing on labels means",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 38,
+   "title": "How to find third-party test results online",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 39,
+   "title": "What allergen warnings on supplement labels mean",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 40,
+   "title": "How to clean and sanitize your pill organizer",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 41,
+   "title": "What GMP certification on a bottle indicates",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 42,
+   "title": "How to check if a supplement contains soy",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 43,
+   "title": "What lot numbers on supplement bottles track",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 44,
+   "title": "How to test tablet disintegration at home",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 45,
+   "title": "What cGMP compliance means for manufacturers",
    "status": "pending",
    "links": false
   }
