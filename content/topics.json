@@ -51,8 +51,9 @@
   {
    "id": 8,
    "title": "What a Supplement Facts panel does not tell you",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-05T21:15:53Z"
   },
   {
    "id": 9,
