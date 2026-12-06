@@ -72,8 +72,9 @@
   {
    "id": 11,
    "title": "What 'clinically studied' really means",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-06T21:18:53Z"
   },
   {
    "id": 12,
