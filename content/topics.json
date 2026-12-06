@@ -58,8 +58,9 @@
   {
    "id": 9,
    "title": "How to spot exaggerated supplement claims",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-06T09:22:16Z"
   },
   {
    "id": 10,
