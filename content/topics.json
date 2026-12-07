@@ -93,8 +93,9 @@
   {
    "id": 14,
    "title": "How to read a refund and guarantee policy",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-07T21:30:16Z"
   },
   {
    "id": 15,
