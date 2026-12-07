@@ -79,8 +79,9 @@
   {
    "id": 12,
    "title": "Daily value percentages explained",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-07T09:52:02Z"
   },
   {
    "id": 13,
