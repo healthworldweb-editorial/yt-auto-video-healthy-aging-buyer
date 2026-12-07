@@ -86,8 +86,9 @@
   {
    "id": 13,
    "title": "Why some supplements list 'other ingredients'",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-07T15:41:35Z"
   },
   {
    "id": 14,
