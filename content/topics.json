@@ -114,8 +114,9 @@
   {
    "id": 17,
    "title": "How supplements can interact with medicines",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-08T21:21:56Z"
   },
   {
    "id": 18,
@@ -282,6 +283,78 @@
   {
    "id": 45,
    "title": "What cGMP compliance means for manufacturers",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 46,
+   "title": "How to check capsule coatings for gelatin or vegan sources",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 47,
+   "title": "How to spot hidden sugars in liquid vitamin drops",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 48,
+   "title": "What residual solvent testing on labels means",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 49,
+   "title": "How to verify if a brand is FDA registered",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 50,
+   "title": "How to check chewable vitamins for tooth-friendly sweeteners",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 51,
+   "title": "What irradiation symbols on supplement bottles mean",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 52,
+   "title": "How to read batch test reports for heavy metals",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 53,
+   "title": "How to test if a capsule dissolves in warm water",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 54,
+   "title": "What disintegrant ingredients do in tablets",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 55,
+   "title": "How to spot artificial colors on an ingredient list",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 56,
+   "title": "How to check if liquid vitamins need refrigeration after opening",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 57,
+   "title": "What excipients are and why they are in supplements",
    "status": "pending",
    "links": false
   }
