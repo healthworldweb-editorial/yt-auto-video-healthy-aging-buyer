@@ -100,8 +100,9 @@
   {
    "id": 15,
    "title": "How to check a supplement seller before you buy",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-08T09:43:53Z"
   },
   {
    "id": 16,
