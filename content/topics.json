@@ -107,8 +107,9 @@
   {
    "id": 16,
    "title": "Questions to ask your pharmacist before a new supplement",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-08T15:32:56Z"
   },
   {
    "id": 17,
