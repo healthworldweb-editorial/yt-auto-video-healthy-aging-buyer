@@ -135,8 +135,9 @@
   {
    "id": 20,
    "title": "How to tell if a review is honest",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-09T21:38:33Z"
   },
   {
    "id": 21,
