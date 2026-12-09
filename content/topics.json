@@ -121,8 +121,9 @@
   {
    "id": 18,
    "title": "What 'natural' means on a supplement label",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-09T10:19:44Z"
   },
   {
    "id": 19,
