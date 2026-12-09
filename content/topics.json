@@ -128,8 +128,9 @@
   {
    "id": 19,
    "title": "Capsule vs tablet vs powder: what to know",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-09T16:11:50Z"
   },
   {
    "id": 20,
