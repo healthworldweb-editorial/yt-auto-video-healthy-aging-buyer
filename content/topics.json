@@ -142,8 +142,9 @@
   {
    "id": 21,
    "title": "How to check an ingredient on trusted databases",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-10T10:25:29Z"
   },
   {
    "id": 22,
