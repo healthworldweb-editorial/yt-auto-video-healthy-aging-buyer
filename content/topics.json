@@ -156,8 +156,9 @@
   {
    "id": 23,
    "title": "How to store supplements properly",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-10T21:48:05Z"
   },
   {
    "id": 24,
