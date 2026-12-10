@@ -149,8 +149,9 @@
   {
    "id": 22,
    "title": "Why more is not always better with vitamins",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-10T16:09:42Z"
   },
   {
    "id": 23,
