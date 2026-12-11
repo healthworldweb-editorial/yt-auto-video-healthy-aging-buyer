@@ -170,8 +170,9 @@
   {
    "id": 25,
    "title": "How to build a simple supplement budget",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-11T15:58:45Z"
   },
   {
    "id": 26,
