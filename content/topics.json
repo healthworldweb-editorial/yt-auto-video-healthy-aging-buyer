@@ -184,8 +184,9 @@
   {
    "id": 27,
    "title": "How to read a nutrition study headline",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-12T09:53:26Z"
   },
   {
    "id": 28,
