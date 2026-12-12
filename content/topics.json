@@ -198,8 +198,9 @@
   {
    "id": 29,
    "title": "How to track whether a supplement is doing anything",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-12T21:40:24Z"
   },
   {
    "id": 30,
@@ -366,6 +367,78 @@
   {
    "id": 57,
    "title": "What excipients are and why they are in supplements",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 58,
+   "title": "How to check filler ingredients in capsules",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 59,
+   "title": "What flow agents do in vitamin powders",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 60,
+   "title": "How to spot binding agents in tablets",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 61,
+   "title": "What humectants do in softgel vitamins",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 62,
+   "title": "How to check if a softgel contains fish gelatin",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 63,
+   "title": "What enteric coatings actually do",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 64,
+   "title": "How to spot preservative types on labels",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 65,
+   "title": "What acid regulators do in liquid drops",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 66,
+   "title": "How to check sweetener types in syrups",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 67,
+   "title": "What emulsifiers do in liquid vitamins",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 68,
+   "title": "How to spot anti-caking agents in powders",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 69,
+   "title": "What thickeners do in liquid supplements",
    "status": "pending",
    "links": false
   }
