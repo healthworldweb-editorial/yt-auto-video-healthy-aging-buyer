@@ -191,8 +191,9 @@
   {
    "id": 28,
    "title": "What a fair price per serving looks like",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-12T15:36:04Z"
   },
   {
    "id": 29,
