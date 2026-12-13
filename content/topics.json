@@ -212,8 +212,9 @@
   {
    "id": 31,
    "title": "Subscription traps when buying supplements online",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-13T15:41:07Z"
   },
   {
    "id": 32,
