@@ -219,8 +219,9 @@
   {
    "id": 32,
    "title": "How to keep a simple supplement log",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-13T21:32:14Z"
   },
   {
    "id": 33,
