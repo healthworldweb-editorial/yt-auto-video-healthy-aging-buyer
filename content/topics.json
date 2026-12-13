@@ -205,8 +205,9 @@
   {
    "id": 30,
    "title": "Common label red flags beginners miss",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-13T10:00:22Z"
   },
   {
    "id": 31,
