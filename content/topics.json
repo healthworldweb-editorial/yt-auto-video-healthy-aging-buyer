@@ -233,8 +233,9 @@
   {
    "id": 34,
    "title": "How to safely dispose of expired supplements",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-14T16:12:48Z"
   },
   {
    "id": 35,
