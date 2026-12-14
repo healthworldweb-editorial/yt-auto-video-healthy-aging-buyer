@@ -226,8 +226,9 @@
   {
    "id": 33,
    "title": "Before you buy: a 10-point checklist",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-14T10:37:18Z"
   },
   {
    "id": 34,
