@@ -240,8 +240,9 @@
   {
    "id": 35,
    "title": "What USP or NSF verification seals mean",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-14T21:35:25Z"
   },
   {
    "id": 36,
