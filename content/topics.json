@@ -254,8 +254,9 @@
   {
    "id": 37,
    "title": "What heavy metal testing on labels means",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-15T16:03:08Z"
   },
   {
    "id": 38,
