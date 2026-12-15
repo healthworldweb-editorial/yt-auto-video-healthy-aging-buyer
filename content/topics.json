@@ -247,8 +247,9 @@
   {
    "id": 36,
    "title": "How to test if a gummy supplement melted",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-15T10:19:25Z"
   },
   {
    "id": 37,
