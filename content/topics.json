@@ -282,8 +282,9 @@
   {
    "id": 41,
    "title": "What GMP certification on a bottle indicates",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-16T21:10:24Z"
   },
   {
    "id": 42,
@@ -450,6 +451,78 @@
   {
    "id": 69,
    "title": "What thickeners do in liquid supplements",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 70,
+   "title": "How to spot synthetic vitamins on labels",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 71,
+   "title": "What coating agents do on tablets",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 72,
+   "title": "How to check supplement binder sources",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 73,
+   "title": "What glazing agents mean on softgels",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 74,
+   "title": "How to spot flavoring agents in drops",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 75,
+   "title": "What stabilization agents do in liquids",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 76,
+   "title": "How to check capsule shell ingredients",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 77,
+   "title": "What opacifiers do in vitamin capsules",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 78,
+   "title": "How to spot antioxidant preservatives",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 79,
+   "title": "What chelating agents do in minerals",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 80,
+   "title": "How to check solvent residues on labels",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 81,
+   "title": "What buffering agents do in formulas",
    "status": "pending",
    "links": false
   }
