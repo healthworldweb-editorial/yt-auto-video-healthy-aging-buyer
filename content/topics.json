@@ -268,8 +268,9 @@
   {
    "id": 39,
    "title": "What allergen warnings on supplement labels mean",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-16T09:24:45Z"
   },
   {
    "id": 40,
