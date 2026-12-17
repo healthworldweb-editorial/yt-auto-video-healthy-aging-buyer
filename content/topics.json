@@ -303,8 +303,9 @@
   {
    "id": 44,
    "title": "How to test tablet disintegration at home",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-17T21:06:30Z"
   },
   {
    "id": 45,
