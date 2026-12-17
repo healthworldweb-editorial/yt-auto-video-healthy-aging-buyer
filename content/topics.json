@@ -289,8 +289,9 @@
   {
    "id": 42,
    "title": "How to check if a supplement contains soy",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-17T09:18:22Z"
   },
   {
    "id": 43,
