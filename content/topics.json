@@ -296,8 +296,9 @@
   {
    "id": 43,
    "title": "What lot numbers on supplement bottles track",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-17T15:14:13Z"
   },
   {
    "id": 44,
