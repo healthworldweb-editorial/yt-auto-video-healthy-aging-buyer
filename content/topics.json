@@ -310,8 +310,9 @@
   {
    "id": 45,
    "title": "What cGMP compliance means for manufacturers",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-18T09:16:18Z"
   },
   {
    "id": 46,
